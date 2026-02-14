@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Kevin ❤️ Daniel</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+font-family:Arial;
+overflow:hidden;
+}
+
+/* corazones flotando */
+.corazon{
+position:absolute;
+color:#ff2e63;
+animation:flotar 6s linear infinite;
+}
+
+@keyframes flotar{
+0%{transform:translateY(100vh);opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+
+/* panel contraseña */
+.panel{
+background:white;
+padding:25px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 0 25px rgba(0,0,0,0.3);
+}
+
+input{
+font-size:22px;
+text-align:center;
+padding:10px;
+border-radius:10px;
+border:1px solid #ccc;
+margin-top:10px;
+}
+
+button{
+margin-top:15px;
+font-size:18px;
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:#ff2e63;
+color:white;
+cursor:pointer;
+}
+
+/* carta */
+.carta{
+display:none;
+background:white;
+padding:25px;
+border-radius:20px;
+width:320px;
+text-align:center;
+box-shadow:0 0 25px rgba(0,0,0,0.3);
+}
+
+.nombres{
+color:#ff2e63;
+font-size:24px;
+font-weight:bold;
+}
+
+.contador{
+margin-top:15px;
+color:#ff2e63;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="panel" id="login">
+
+<h2>❤️ Nuestra Fecha ❤️</h2>
+
+<p>Ingresa nuestra fecha especial</p>
+
+<input type="password" id="clave" placeholder="DDMM">
+
+<br>
+
+<button onclick="verificar()">Entrar ❤️</button>
+
+</div>
+
+<div class="carta" id="carta">
+
+<div class="nombres">
+Kevin ❤️ Daniel
+</div>
+
+<p>
+
+Desde el 23 de agosto de 2023,<br>
+mi vida cambió completamente.<br><br>
+
+No importa la distancia,<br>
+porque siempre estás en mi corazón.<br><br>
+
+Eres mi persona favorita. ❤️
+
+</p>
+
+<div class="contador" id="contador"></div>
+
+</div>
+
+<script>
+
+// contraseña 23 agosto
+let claveCorrecta = "2308";
+
+// fecha inicio
+let fechaInicio = new Date("2023-08-23 00:00:00");
+
+function verificar(){
+
+let clave = document.getElementById("clave").value;
+
+if(clave === claveCorrecta){
+
+document.getElementById("login").style.display="none";
+document.getElementById("carta").style.display="block";
+
+iniciarContador();
+
+}else{
+
+alert("Esa no es nuestra fecha ❤️");
+
+}
+
+}
+
+function iniciarContador(){
+
+setInterval(()=>{
+
+let ahora = new Date();
+
+let diferencia = ahora - fechaInicio;
+
+let dias = Math.floor(diferencia / (1000*60*60*24));
+let horas = Math.floor((diferencia / (1000*60*60)) % 24);
+let minutos = Math.floor((diferencia / (1000*60)) % 60);
+let segundos = Math.floor((diferencia / 1000) % 60);
+
+document.getElementById("contador").innerHTML =
+"Nuestra historia comenzó hace:<br>" +
+dias + " días " +
+horas + " horas " +
+minutos + " minutos " +
+segundos + " segundos ❤️";
+
+},1000);
+
+}
+
+/* corazones */
+setInterval(()=>{
+
+let corazon=document.createElement("div");
+
+corazon.innerHTML="❤️";
+
+corazon.className="corazon";
+
+corazon.style.left=Math.random()*100+"%";
+
+corazon.style.fontSize=(Math.random()*20+10)+"px";
+
+document.body.appendChild(corazon);
+
+setTimeout(()=>corazon.remove(),6000);
+
+},300);
+
+</script>
+
+</body>
+</html>
